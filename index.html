@@ -89,12 +89,17 @@
     .apply-filters-btn { width:100%; padding:14px; background:#2874f0; color:white; border:none; border-radius:12px; font-weight:bold; font-size:16px; cursor:pointer; margin-top:10px; }
     .reset-filters-btn { width:100%; padding:14px; background:transparent; border:1px solid var(--border); border-radius:12px; font-weight:bold; font-size:14px; cursor:pointer; margin-top:8px; color:var(--text); }
 
-    /* PROFILE PANEL with internal sections */
+    /* PROFILE PANEL */
     #profilePanel { position:fixed; top:0; right:-420px; width:400px; max-width:100%; height:100vh; background:var(--card-bg); box-shadow:-5px 0 25px rgba(0,0,0,0.2); transition:right .4s ease; z-index:2000; display:flex; flex-direction:column; overflow-y:auto; padding:0; }
     #profilePanel.open { right:0; }
     .profile-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1999; opacity:0; visibility:hidden; transition:.3s; }
     .profile-overlay.show { opacity:1; visibility:visible; }
-    .panel-section { padding:25px 20px; flex:1; overflow-y:auto; }
+    .panel-section { 
+      padding: 25px 20px; 
+      flex: 1; 
+      overflow-y: auto; 
+      padding-bottom: 70px; /* extra space for sticky button */
+    }
     .panel-section.hidden-section { display:none; }
     .profile-header { display:flex; align-items:center; gap:15px; margin-bottom:25px; }
     .profile-avatar { width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid #2874f0; cursor:pointer; background:#eee; }
@@ -116,6 +121,27 @@
     .order-card { background:var(--bg); padding:10px; border-radius:8px; margin-bottom:10px; font-size:13px; }
     .disclaimer-box { border:1px solid #ff6161; border-radius:12px; padding:12px; background:rgba(255,71,87,0.05); font-size:12px; margin-top:15px; }
     .disclaimer-box .alert-icon { font-size:20px; margin-right:5px; }
+
+    .customer-care-btn {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 12px;
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 0;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+      margin-top: 10px;
+    }
+    .customer-care-btn:hover { background: #1DA851; }
 
     /* MODALS */
     .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:var(--overlay); display:flex; align-items:center; justify-content:center; z-index:1000; visibility:hidden; opacity:0; transition:.3s; }
@@ -139,6 +165,16 @@
     .toast { position:fixed; bottom:40px; left:50%; transform:translateX(-50%); background:rgba(20,20,30,0.95); color:#fff; padding:14px 28px; border-radius:30px; font-size:14px; font-weight:600; z-index:9999; opacity:0; transition:opacity .3s, transform .3s; pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1); }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(-5px); }
 
+    /* RULES POPUP */
+    .rules-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:10000; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition: opacity 0.3s; }
+    .rules-overlay.show { opacity:1; visibility:visible; }
+    .rules-box { background:var(--card-bg); width:90%; max-width:420px; border-radius:16px; padding:30px 20px; position:relative; border:4px solid #ff0000; animation: blinkBorder 1s infinite; }
+    @keyframes blinkBorder { 0%,100% { border-color: #ff0000; } 50% { border-color: transparent; } }
+    .rules-content { text-align:center; margin-bottom:25px; min-height:100px; display:flex; align-items:center; justify-content:center; color:var(--text); font-size:16px; flex-direction:column; gap:10px; }
+    .alert-emoji { font-size:40px; display:inline-block; }
+    .rules-next-btn { display:block; width:100%; padding:14px; background:#2874f0; color:white; border:none; border-radius:12px; font-weight:bold; font-size:18px; cursor:pointer; transition:0.3s; }
+    .rules-next-btn:active { transform:scale(0.96); }
+
     @media(max-width:600px) {
       .nav-top { flex-wrap:wrap; gap:10px; }
       #profilePanel { width:100%; right:-100%; }
@@ -149,7 +185,7 @@
 <body>
   <div class="toast" id="toast">✅ Success</div>
 
-  <!-- ==================== LOGIN PAGE ==================== -->
+  <!-- LOGIN PAGE -->
   <div id="loginPage">
     <div class="login-card">
       <h2 id="authTitle">Login</h2>
@@ -195,7 +231,21 @@
     </div>
   </div>
 
-  <!-- ==================== SHOP CONTENT ==================== -->
+  <!-- RULES POPUP -->
+  <div class="rules-overlay" id="rulesPopup">
+    <div class="rules-box">
+      <div style="display:flex; justify-content:center; gap:15px; margin-bottom:15px;">
+        <span class="alert-emoji">⚠️RULES</span>
+        <span class="alert-emoji">🚨</span>
+      </div>
+      <div class="rules-content" id="rulesText">
+        <p> ENGLISH:-<br>If you face any card number issue or anything else, please click the more button to see all details. For any payment issues, please click the profile button and scroll to the bottom to find the customer care button. Click it to send your problem along with a screenshot, and we will resolve it as soon as possible.<br><br>HINDI:-<br>Sabhi users ke liye main yeh suchna deta hoon ki agar card number ya kisi aur tarah ki dikkat ho, to more button par click karke saari details dekh lein. Payment se judi kisi bhi samasya ke liye, profile button par click karein aur neeche scroll karke customer care button dhundhein. Wahan apni problem aur screenshot bhej sakte hain, aur hum jald se jald usse theek kar denge.</p>
+      </div>
+      <button class="rules-next-btn" id="rulesNextBtn">NEXT</button>
+    </div>
+  </div>
+
+  <!-- SHOP CONTENT -->
   <div id="appContent">
     <nav class="navbar">
       <div class="nav-top">
@@ -211,7 +261,6 @@
         </div>
       </div>
     </nav>
-
     <div class="categories" id="categoryTabs">
       <button class="cat-btn active" data-category="all"><span class="flag">🌐</span> All</button>
       <button class="cat-btn" data-category="India"><span class="flag">🇮🇳</span> India</button>
@@ -220,7 +269,6 @@
       <button class="cat-btn" data-category="Germany"><span class="flag">🇩🇪</span> Germany</button>
       <button class="cat-btn" data-category="France"><span class="flag">🇫🇷</span> France</button>
     </div>
-
     <div id="mainContent">
       <div class="products-container">
         <div class="token-header">
@@ -230,17 +278,17 @@
           </div>
         </div>
         <table class="token-list" id="tokenTable">
-          <thead><tr><th>Brand</th><th>Sard No.</th><th>MRP (₹)</th><th>Buy</th><th>Details</th></tr></thead>
+          <thead><tr><th>Brand</th><th>card No.</th><th>MRP (₹)</th><th>Buy</th><th>Details</th></tr></thead>
           <tbody id="tokenBody"></tbody>
         </table>
         <p id="noTokens" style="text-align:center;padding:20px;display:none;color:var(--text-light);">No tokens found</p>
       </div>
     </div>
-
-    <footer><p>&copy; 2026 CARDER SHOP. All rights reserved.</p></footer>
+    <footer><p>&copy; 2026 CARDER SHOP. All rights reserved.
+    COPY RIGHT BY ALIYA AND YUVI</p></footer>
   </div>
 
-  <!-- ==================== FILTER POPUP ==================== -->
+  <!-- FILTER POPUP -->
   <div id="filterOverlay" onclick="closeFilterPopup()"></div>
   <div id="filterPopup">
     <div class="filter-popup-header">
@@ -274,7 +322,7 @@
     <button class="reset-filters-btn" onclick="resetFilters()">Reset All</button>
   </div>
 
-  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <!-- PRODUCT DETAIL MODAL -->
   <div class="modal-overlay" id="productModal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal()">✖</button>
@@ -287,7 +335,7 @@
     </div>
   </div>
 
-  <!-- ==================== PAYMENT MODAL ==================== -->
+  <!-- PAYMENT MODAL -->
   <div class="modal-overlay" id="paymentModal">
     <div class="modal" style="max-width:450px;">
       <button class="modal-close" onclick="closePaymentModal()">✖</button>
@@ -299,7 +347,7 @@
       <div class="upi-grid" id="upiAppsContainer"></div>
       <p id="upiStatus" style="font-size:12px; color:#888; margin-top:8px;"></p>
       <div id="qrSection" class="qr-section hidden">
-        <img src="https://i.ibb.co/ksFBYFPg/Screenshot-20260403-171247-Whats-App.jpg?text=QR+Code" alt="QR Code">
+        <img src="https://i.ibb.co/ksFBYFPg/Screenshot-20260403-171247-Whats-App.jpg" alt="QR Code">
         <p style="font-size:12px; color:var(--text-light);">Scan the QR code to pay</p>
       </div>
       <div class="payment-actions">
@@ -309,12 +357,10 @@
     </div>
   </div>
 
-  <!-- ==================== PROFILE PANEL WITH INTERNAL VIEWS ==================== -->
+  <!-- PROFILE PANEL with sticky Customer Care -->
   <div class="profile-overlay" id="profileOverlay" onclick="closeProfilePanel()"></div>
   <div id="profilePanel">
     <button class="close-profile-btn" onclick="closeProfilePanel()">✖</button>
-
-    <!-- DEFAULT VIEW -->
     <div class="panel-section" id="panelDefault">
       <div class="profile-header">
         <img id="profileAvatar" class="profile-avatar" src="https://i.ibb.co/chVyFft5/we-danced-like-the-night-was-listening-faces-blurred-hearts-louder-than-words-some-memories-don-t.jpg" alt="Profile">
@@ -331,9 +377,8 @@
       <div class="disclaimer-box">
         <span class="alert-icon">⚠️</span> <strong>Disclaimer:</strong> All orders are subject to verification. Please allow up to 24 hours for processing. CARDER SHOP is not responsible for third‑party payment issues.
       </div>
+      <a id="customerCareBtn" class="customer-care-btn" href="#" target="_blank">💬 Customer Care</a>
     </div>
-
-    <!-- EDIT PROFILE VIEW (inside panel) -->
     <div class="panel-section hidden-section" id="panelEdit">
       <button class="panel-back-btn" onclick="showPanelSection('default')">← Back</button>
       <h3 style="margin-bottom:15px;">Edit Profile</h3>
@@ -349,8 +394,6 @@
       </div>
       <button class="btn-primary" style="width:100%;margin-top:15px;padding:14px;font-size:16px;" onclick="savePanelProfileEdit()">Save</button>
     </div>
-
-    <!-- ORDERS VIEW (inside panel) -->
     <div class="panel-section hidden-section" id="panelOrders">
       <button class="panel-back-btn" onclick="showPanelSection('default')">← Back</button>
       <h3 style="margin-bottom:15px;">Your Orders</h3>
@@ -373,12 +416,12 @@
     const db = firebase.database();
 
     const products = [
-      { id:1, sardNo:"IND001", name:"Indian Token", brand:"India", price:999, original:1499, desc:"Special edition token from India." },
-      { id:2, sardNo:"USA101", name:"American Token", brand:"USA", price:1299, original:1999, desc:"Premium quality USA token." },
-      { id:3, sardNo:"UK202", name:"British Token", brand:"England", price:2499, original:3499, desc:"Classic British token." },
-      { id:4, sardNo:"GER303", name:"German Token", brand:"Germany", price:3499, original:4999, desc:"Engineered in Germany." },
-      { id:5, sardNo:"FR404", name:"French Token", brand:"France", price:5999, original:7999, desc:"Elegant French token." },
-      { id:6, sardNo:"IND005", name:"Indian Token 2", brand:"India", price:1499, original:1999, desc:"Another Indian token." }
+      { id:1, cardNo:"IND001", name:"Indian Token", brand:"India", price:999, original:1499, desc:"Special edition token from India." },
+      { id:2, cardNo:"USA101", name:"American Token", brand:"USA", price:1299, original:1999, desc:"Premium quality USA token." },
+      { id:3, cardNo:"UK202", name:"British Token", brand:"England", price:2499, original:3499, desc:"Classic British token." },
+      { id:4, cardNo:"GER303", name:"German Token", brand:"Germany", price:3499, original:4999, desc:"Engineered in Germany." },
+      { id:5, cardNo:"FR404", name:"French Token", brand:"France", price:5999, original:7999, desc:"Elegant French token." },
+      { id:6, cardNo:"IND005", name:"Indian Token 2", brand:"India", price:1499, original:1999, desc:"Another Indian token." }
     ];
     const brandFlags = { 'India':'🇮🇳', 'USA':'🇺🇸', 'England':'🇬🇧', 'Germany':'🇩🇪', 'France':'🇫🇷', 'all':'🌐' };
 
@@ -392,6 +435,10 @@
     let selectedSignupGender = 'Male';
     let panelTempPhoto = null;
     const DEFAULT_AVATAR = "https://i.ibb.co/chVyFft5/we-danced-like-the-night-was-listening-faces-blurred-hearts-louder-than-words-some-memories-don-t.jpg";
+
+    // ==================== CUSTOMER CARE LINK ====================
+    const customerCareLink = "https://wa.me/919876543210?text=Hi%20CARDER%20SHOP%20Support"; // yahan apna link daalen
+    document.getElementById('customerCareBtn').href = customerCareLink;
 
     function userPath(email, subPath) { const key = email.replace(/\./g,'_'); return subPath ? `users/${key}/${subPath}` : `users/${key}`; }
     function saveSessionEmail(email) { localStorage.setItem('CARDER_session', email); }
@@ -462,7 +509,7 @@
     }
 
     function handleMasterLogin(id, pass) {
-      if (id === '272' && pass === '272') return { name:'Master Admin', email:'master@CARDERshop.com', phone:'0000000000', age:99, password:'272', isMaster:true };
+      if (id === 'Jyoti' && pass === 'jyoti') return { name:'Master Admin', email:'master@CARDERshop.com', phone:'0000000000', age:99, password:'jyoti', isMaster:true };
       return null;
     }
 
@@ -509,6 +556,16 @@
 
     function showShop() { loginPage.style.display = 'none'; appContent.classList.add('show'); }
 
+    // ==================== RULES POPUP ====================
+    function showRulesPopup() { document.getElementById('rulesPopup').classList.add('show'); }
+    function hideRulesPopup() { document.getElementById('rulesPopup').classList.remove('show'); }
+
+    document.getElementById('rulesNextBtn').addEventListener('click', () => {
+      hideRulesPopup();
+      showShop();
+      renderTokens();
+    });
+
     document.getElementById('authSwitch').addEventListener('click', function(e) {
       if (e.target.tagName === 'SPAN') {
         isSignUp = !isSignUp;
@@ -548,8 +605,7 @@
       if (masterUser) {
         currentUser = masterUser;
         saveSessionEmail(currentUser.email);
-        showShop(); updateNavbarProfile();
-        setTimeout(() => renderTokens(), 100);
+        showRulesPopup();
         loadOrdersFromFirebase();
         return;
       }
@@ -572,19 +628,16 @@
           globalMsg.textContent = 'Account created! Please login.';
           globalMsg.style.color = '#2ed573';
           showLoginPage();
-        } catch (e) {
-          globalMsg.textContent = e.message;
-          globalMsg.style.color = '#ff6161';
-        }
+        } catch (e) { globalMsg.textContent=e.message; globalMsg.style.color='#ff6161'; }
       } else {
         try {
           const user = await loginUser(id, password);
           if (!user) { globalMsg.textContent='No account found.'; globalMsg.style.color='#ff6161'; return; }
           currentUser = user;
           saveSessionEmail(user.email);
-          showShop(); syncProfilePhoto(); updateNavbarProfile();
-          setTimeout(() => renderTokens(), 100);
+          syncProfilePhoto(); updateNavbarProfile();
           loadOrdersFromFirebase();
+          showRulesPopup();
           inputId.value=''; inputPassword.value='';
         } catch (e) { globalMsg.textContent=e.message; globalMsg.style.color='#ff6161'; }
       }
@@ -679,7 +732,7 @@
     function renderTokens() {
       let filtered = products;
       if (currentFilter !== 'all') filtered = filtered.filter(p => p.brand === currentFilter);
-      if (searchQuery.trim() !== '') filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.sardNo.toLowerCase().includes(searchQuery.toLowerCase()));
+      if (searchQuery.trim() !== '') filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.cardNo.toLowerCase().includes(searchQuery.toLowerCase()));
       if (activePriceRange) filtered = filtered.filter(p => p.price >= activePriceRange.min && p.price <= activePriceRange.max);
       if (activeBrandFilters.length > 0) filtered = filtered.filter(p => activeBrandFilters.includes(p.brand));
       if (activeSort === 'priceAsc') filtered.sort((a,b) => a.price - b.price);
@@ -696,7 +749,7 @@
         const flag = brandFlags[p.brand] || '';
         return `<tr>
           <td>${flag} ${p.brand}</td>
-          <td>${p.sardNo}</td>
+          <td>${p.cardNo}</td>
           <td>₹${p.price.toLocaleString()}</td>
           <td><button class="buy-btn" onclick="openDirectPayment(${p.id})">Buy</button></td>
           <td><button class="more-btn" onclick="openProductModal(${p.id})">More</button></td>
@@ -770,7 +823,6 @@
       if (!backPressed) history.replaceState({base:true}, '');
     }
     document.getElementById('productModal').addEventListener('click', e=>{ if(e.target===document.getElementById('productModal')) closeModal(); });
-
     function buyFromModal() {
       if (currentModalProduct) {
         openDirectPayment(currentModalProduct.id);
@@ -923,4 +975,4 @@
     initApp();
   </script>
 </body>
-          </html>
+</html>
